@@ -14,8 +14,7 @@ import {
   ShieldCheck,
   TagFill
 } from 'react-bootstrap-icons';
-
-const API_BASE = 'http://localhost:5174/api';
+import { API_BASE } from '../../config/api';
 
 const AdminDashboard = () => {
   const [stats, setStats] = useState({

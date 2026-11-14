@@ -3,9 +3,9 @@ import axios from 'axios';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { Form, Row, Col, Spinner } from 'react-bootstrap';
 import { ArrowLeft, CheckCircleFill, CloudUploadFill, ImageFill, TrashFill } from 'react-bootstrap-icons';
+import { API_BASE } from '../../config/api';
 
 const CURRENT_YEAR = new Date().getFullYear();
-const API_BASE = 'http://localhost:5174/api';
 
 const AdminCarForm = () => {
   const { id } = useParams();

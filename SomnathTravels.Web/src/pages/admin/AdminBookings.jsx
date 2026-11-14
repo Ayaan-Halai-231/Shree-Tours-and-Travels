@@ -15,8 +15,7 @@ import {
   CurrencyRupee,
   ExclamationCircleFill
 } from 'react-bootstrap-icons';
-
-const API_BASE = 'http://localhost:5174/api';
+import { API_BASE } from '../../config/api';
 
 const AdminBookings = () => {
   const [bookings, setBookings] = useState([]);

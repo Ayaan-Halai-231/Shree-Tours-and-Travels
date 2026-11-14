@@ -24,8 +24,8 @@ import {
   CloudUploadFill,
   ImageFill
 } from 'react-bootstrap-icons';
+import { API_BASE } from '../../config/api';
 
-const API_BASE = 'http://localhost:5174/api';
 const CURRENT_YEAR = new Date().getFullYear();
 
 const initialFormData = {

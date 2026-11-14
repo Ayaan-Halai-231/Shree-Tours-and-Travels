@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Container, Row, Col, Form, Button, Card } from 'react-bootstrap';
 import axios from 'axios';
+import { API_BASE } from '../config/api';
 
 const BookingForm = () => {
   const [formData, setFormData] = useState({
@@ -33,8 +34,7 @@ const BookingForm = () => {
     setMessage('');
 
     try {
-      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5174';
-      const response = await axios.post(`${API_URL}/api/bookings`, formData);
+      const response = await axios.post(`${API_BASE}/bookings`, formData);
       setIsSuccess(true);
       setMessage('🎉 Booking confirmed successfully! A confirmation email has been sent to your email address.');
       setFormData({

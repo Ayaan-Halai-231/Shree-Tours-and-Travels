@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import axios from 'axios';
+import { API_BASE } from '../config/api';
 import { Container, Row, Col, Card, Badge, Button, Form, Modal, Spinner, InputGroup } from 'react-bootstrap';
 import {
   Search,
@@ -94,11 +95,13 @@ const CarsPage = () => {
     setError(null);
     try {
       const endpoints = [
+        `${API_BASE}/cars`,
         'http://localhost:5174/api/cars',
         'https://localhost:7166/api/cars'
       ];
+      const uniqueEndpoints = [...new Set(endpoints)];
       let res = null;
-      for (const url of endpoints) {
+      for (const url of uniqueEndpoints) {
         try {
           res = await axios.get(url, { timeout: 6000 });
           if (res?.data && Array.isArray(res.data)) break;
@@ -276,11 +279,13 @@ const CarsPage = () => {
 
     try {
       const endpoints = [
+        `${API_BASE}/bookings`,
         'http://localhost:5174/api/bookings',
         'https://localhost:7166/api/bookings'
       ];
+      const uniqueEndpoints = [...new Set(endpoints)];
       let bookingRes = null;
-      for (const ep of endpoints) {
+      for (const ep of uniqueEndpoints) {
         try {
           bookingRes = await axios.post(ep, payload, { timeout: 8000 });
           if (bookingRes?.data) break;

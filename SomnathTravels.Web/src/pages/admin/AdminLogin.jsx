@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../../context/AuthContext';
 import { EyeFill, EyeSlashFill, ExclamationTriangleFill } from 'react-bootstrap-icons';
+import { API_BASE } from '../../config/api';
 
 const AdminLogin = () => {
   const [email, setEmail] = useState('');
@@ -19,7 +20,7 @@ const AdminLogin = () => {
     setError('');
 
     try {
-      const response = await axios.post('http://localhost:5174/api/auth/login', {
+      const response = await axios.post(`${API_BASE}/auth/login`, {
         email,
         password
       });

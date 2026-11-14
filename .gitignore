@@ -21,3 +21,11 @@ Thumbs.db
 .vercel
 .env*
 information.txt
+
+# Deployments & Backups
+Publish/
+Publish.zip
+*.bak
+/appsettings*.json
+
+
