@@ -94,11 +94,13 @@ const CarsPage = () => {
     setLoading(true);
     setError(null);
     try {
-      const endpoints = [
-        `${API_BASE}/cars`,
-        'http://localhost:5174/api/cars',
-        'https://localhost:7166/api/cars'
-      ];
+      const endpoints = import.meta.env.DEV
+        ? [
+            `${API_BASE}/cars`,
+            'http://localhost:5174/api/cars',
+            'https://localhost:7166/api/cars'
+          ]
+        : [`${API_BASE}/cars`];
       const uniqueEndpoints = [...new Set(endpoints)];
       let res = null;
       for (const url of uniqueEndpoints) {
@@ -278,11 +280,13 @@ const CarsPage = () => {
     };
 
     try {
-      const endpoints = [
-        `${API_BASE}/bookings`,
-        'http://localhost:5174/api/bookings',
-        'https://localhost:7166/api/bookings'
-      ];
+      const endpoints = import.meta.env.DEV
+        ? [
+            `${API_BASE}/bookings`,
+            'http://localhost:5174/api/bookings',
+            'https://localhost:7166/api/bookings'
+          ]
+        : [`${API_BASE}/bookings`];
       const uniqueEndpoints = [...new Set(endpoints)];
       let bookingRes = null;
       for (const ep of uniqueEndpoints) {

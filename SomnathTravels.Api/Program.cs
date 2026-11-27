@@ -52,6 +52,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 var app = builder.Build();
 
 // Always enable Swagger so API documentation is available in both Development and Production (e.g. Somee)
+
+
 app.MapOpenApi();
 app.UseSwagger();
 app.UseSwaggerUI(c =>
@@ -73,5 +75,42 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapGet("/db-check", async (AppDbContext db) =>
+{
+    try
+    {
+        bool connected = await db.Database.CanConnectAsync();
+
+        if (!connected)
+        {
+            return Results.Json(new
+            {
+                Success = false,
+                Message = "Cannot connect to SQL Server"
+            }, statusCode: 500);
+        }
+
+        var cars = await db.Cars.CountAsync();
+        var bookings = await db.Bookings.CountAsync();
+
+        return Results.Ok(new
+        {
+            Success = true,
+            DatabaseConnected = true,
+            CarsCount = cars,
+            BookingsCount = bookings
+        });
+    }
+    catch (Exception ex)
+    {
+        return Results.Json(new
+        {
+            Success = false,
+            Error = ex.GetBaseException().Message,
+            ExceptionType = ex.GetBaseException().GetType().Name
+        }, statusCode: 500);
+    }
+});
 
 app.Run();
